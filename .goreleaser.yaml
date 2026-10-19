@@ -1,0 +1,187 @@
+# Release configuration (.github/workflows/goreleaser.yaml; the internal build
+# reuses it). releasaurus creates the tag and the GitHub Release; goreleaser
+# appends the assets.
+version: 2
+project_name: eosctl
+
+before:
+  hooks:
+    - go mod tidy
+    - ./build/scripts/completions.sh
+
+git:
+  tag_sort: -version:creatordate
+  prerelease_suffix: "-"
+  ignore_tags:
+    - nightly
+
+
+builds:
+  - id: eosctl
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+      - windows
+      - darwin
+    goarch:
+      - amd64
+      - arm64
+    ldflags:
+      - -s -w -X go.eoscloud.io/cli/cmd.Version={{.Version}} -X go.eoscloud.io/cli/cmd.Revision={{.ShortCommit}} -X main.Environment={{ with index .Env "SENTRY_ENVIRONMENT" }}{{ . }}{{ else }}production{{ end }} -X main.SentryDSN={{ index .Env "SENTRY_DSN" }}
+
+archives:
+  - name_template: >-
+      {{- .ProjectName }}_
+      {{- title .Os }}_
+      {{- if eq .Arch "amd64" }}x86_64
+      {{- else if eq .Arch "386" }}i386
+      {{- else }}{{ .Arch }}{{ end }}
+      {{- if .Arm }}v{{ .Arm }}{{ end -}}
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+    builds_info:
+      group: root
+      owner: root
+      mtime: "{{ .CommitDate }}"
+    files:
+      - src: README.md
+        info:
+          owner: root
+          group: root
+          mtime: "{{ .CommitDate }}"
+      - src: completions/*
+        info:
+          owner: root
+          group: root
+          mtime: "{{ .CommitDate }}"
+
+checksum:
+  name_template: "{{ .ProjectName }}_{{ .Version }}_SHA256SUMS"
+  algorithm: sha256
+
+signs:
+  - artifacts: checksum
+    args:
+      - "--batch"
+      - "--local-user"
+      - "{{ .Env.GPG_FINGERPRINT }}"
+      - "--passphrase"
+      - "{{ .Env.GPG_PASSPHRASE }}"
+      - "--pinentry-mode"
+      - "loopback"
+      - "--output"
+      - "${signature}"
+      - "--detach-sign"
+      - "${artifact}"
+
+nfpms:
+  - id: eosctl
+    # Debian naming (<name>_<version>_<arch>.deb), as the APT index and apt.<domain> expect.
+    file_name_template: "{{ .ConventionalFileName }}"
+    package_name: eosctl
+    vendor: eos GmbH.
+    homepage: https://github.com/eoscloud/cli
+    maintainer: eos <packages@eoscloud.io>
+    description: |-
+      EOS CLI installer package.
+      Software for managing EOS Cloud.
+    formats:
+      - apk
+      - deb
+      - rpm
+      - archlinux
+    bindir: /usr/bin
+    section: default
+    priority: extra
+    dependencies:
+      - bash-completion
+    contents:
+      - src: ./completions/eosctl.bash
+        dst: /usr/share/bash-completion/completions/eosctl
+        file_info:
+          mode: 0644
+          mtime: "{{ .CommitDate }}"
+      - src: ./completions/eosctl.zsh
+        dst: /usr/share/zsh/vendor-completions/_eosctl
+        file_info:
+          mode: 0644
+          mtime: "{{ .CommitDate }}"
+    deb:
+      lintian_overrides:
+        - statically-linked-binary
+        - changelog-file-missing-in-native-package
+    archlinux:
+      packager: eos <packages@eoscloud.io>
+
+dockers_v2:
+  - id: eosctl
+    dockerfile: "build/container/Containerfile"
+
+    images:
+      - "ghcr.io/eoscloud/eosctl"
+
+    tags:
+      - "v{{ .Version }}"
+      - "{{ if .IsNightly }}nightly{{ end }}"
+      - "{{ if not .IsNightly }}latest{{ end }}"
+
+    labels:
+      "org.opencontainers.image.description": "eos CLI client"
+      "org.opencontainers.image.created": "{{.Date}}"
+      "org.opencontainers.image.name": "{{.ProjectName}}"
+      "org.opencontainers.image.revision": "{{.FullCommit}}"
+      "org.opencontainers.image.version": "{{.Version}}"
+      "org.opencontainers.image.source": "{{.GitURL}}"
+
+    platforms:
+      - linux/amd64
+      - linux/arm64
+
+    sbom: false
+
+homebrew_casks:
+  - name: eosctl
+    binaries:
+      - eosctl
+
+    completions:
+      bash: "completions/eosctl.bash"
+      zsh: "completions/eosctl.zsh"
+      fish: "completions/eosctl.fish"
+
+    dependencies:
+      - formula: curl
+
+    url:
+      template: "https://github.com/eoscloud/cli/releases/download/{{ .Tag }}/{{ .ArtifactName }}"
+
+    commit_msg_template: "Brew cask update for {{ .ProjectName }} version {{ .Tag }}"
+    directory: Casks
+    homepage: "https://github.com/eoscloud/cli"
+    description: "EOS cloud CLI"
+
+    repository:
+      owner: eoscloud
+      name: homebrew-tap
+      branch: main
+      # App token for eoscloud/homebrew-tap, minted in the workflow.
+      token: "{{ .Env.HOMEBREW_TAP_TOKEN }}"
+
+    commit_author:
+      name: eoscloud-release[bot]
+      email: 342964301+eoscloud-release[bot]@users.noreply.github.com
+
+    hooks:
+      post:
+        install: |
+          system_command "/usr/bin/xattr", args: ["-d", "com.apple.quarantine", "/opt/homebrew/bin/eosctl"]
+
+release:
+  github:
+    owner: eoscloud
+    name: cli
+  replace_existing_artifacts: true
+  target_commitish: "{{ .Commit }}"
+  mode: append

@@ -1,0 +1,6 @@
+FROM scratch
+ARG TARGETPLATFORM
+WORKDIR /app
+ENV HOME=/app
+ENTRYPOINT ["/usr/bin/eosctl"]
+COPY $TARGETPLATFORM/eosctl /usr/bin/eosctl
