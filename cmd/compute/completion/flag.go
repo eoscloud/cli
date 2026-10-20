@@ -103,6 +103,8 @@ func BuildComputeFlagCompletions(
 	)
 	// --acl-ids takes a list of ACL IDs, so it completes like --acl-id.
 	result["acl-ids"] = result["acl-id"]
+	// --network-ids takes a list of network IDs, so it completes like --network-id.
+	result["network-ids"] = result["network-id"]
 
 	return result
 }
