@@ -11,7 +11,7 @@ import (
 	"go.eoscloud.io/cli/cmd/compute/network/forward"
 	"go.eoscloud.io/cli/cmd/compute/network/ip"
 	"go.eoscloud.io/cli/cmd/compute/network/load_balancer"
-	"go.eoscloud.io/cli/cmd/compute/network/peering"
+	"go.eoscloud.io/cli/cmd/compute/network/peering_group"
 	"go.eoscloud.io/cli/internal/adapter"
 	"go.eoscloud.io/cli/internal/client"
 	"go.eoscloud.io/cli/internal/command"
@@ -107,10 +107,10 @@ func Register(parent *cobra.Command, flags *openfeature.Client) {
 		load_balancer.CmdLoadBalancer.GroupID = networkSubCommandsGroupId
 		CmdNetwork.AddCommand(load_balancer.CmdLoadBalancer)
 	}
-	enabledNetworkPeering, _ := flags.BooleanValue(context.Background(), "features.compute.network.peering", false, openfeature.EvaluationContext{})
-	if enabledNetworkPeering {
-		peering.CmdNetworkPeering.GroupID = networkSubCommandsGroupId
-		CmdNetwork.AddCommand(peering.CmdNetworkPeering)
+	enabledPeeringGroup, _ := flags.BooleanValue(context.Background(), "features.compute.network.peering", false, openfeature.EvaluationContext{})
+	if enabledPeeringGroup {
+		peering_group.CmdPeeringGroup.GroupID = networkSubCommandsGroupId
+		CmdNetwork.AddCommand(peering_group.CmdPeeringGroup)
 	}
 	parent.AddCommand(CmdNetwork)
 }
