@@ -9,7 +9,6 @@ import (
 	"path/filepath"
 
 	"github.com/getsentry/sentry-go"
-	"github.com/open-feature/go-sdk/openfeature"
 	"github.com/spf13/cobra"
 	"github.com/spf13/viper"
 	"go.eoscloud.io/cli/cmd/auditlog"
@@ -19,7 +18,6 @@ import (
 	"go.eoscloud.io/cli/cmd/organization"
 	"go.eoscloud.io/cli/internal/client"
 	eosflags "go.eoscloud.io/cli/internal/flags"
-	"go.eoscloud.io/cli/internal/of"
 	"go.eoscloud.io/cli/internal/paths"
 	"go.eoscloud.io/go-eoscloud/pkg/auth"
 )
@@ -78,12 +76,7 @@ func init() {
 	RootCmd.SetOut(os.Stdout)
 	setupConfigPath()
 
-	if err := openfeature.SetProviderAndWait(of.NewViperFeatureProvider(viper.GetViper())); err != nil {
-		panic(err)
-	}
-	flags := openfeature.NewClient("eosctl")
-
-	compute.Register(RootCmd, flags)
+	compute.Register(RootCmd)
 	objectstorage.Register(RootCmd)
 	organization.Register(RootCmd)
 	billing.Register(RootCmd)
@@ -98,7 +91,6 @@ func setupConfigPath() {
 	viper.SetDefault(client.ViperKeyTokenStoreDir, defaultTokenStoreDir())
 
 	bindEnvAndFlags()
-	bindFeatureFlagsToEnv()
 
 	paths.MigrateLegacyPaths(os.Stderr)
 
@@ -125,13 +117,6 @@ func bindEnvAndFlags() {
 
 	mustBindEnv(client.ViperKeyClientID, client.EnvNameClientID)
 	mustBindEnv(client.ViperKeyClientSecret, client.EnvNameClientSecret)
-}
-
-func bindFeatureFlagsToEnv() {
-	// network load balancer feature
-	mustBindEnv("features.compute.network.load_balancer", "EOSCTL_FEATURES_COMPUTE_NETWORK_LOAD_BALANCERS")
-	// network peering feature
-	mustBindEnv("features.compute.network.peering", "EOSCTL_FEATURES_COMPUTE_NETWORK_PEERINGS")
 }
 
 func mustBindEnv(key, envVar string) {

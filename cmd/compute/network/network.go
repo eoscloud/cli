@@ -1,10 +1,8 @@
 package network
 
 import (
-	"context"
 	"net/url"
 
-	"github.com/open-feature/go-sdk/openfeature"
 	"github.com/spf13/cobra"
 	"go.eoscloud.io/cli/cmd/compute/completion"
 	"go.eoscloud.io/cli/cmd/compute/network/acl"
@@ -99,18 +97,12 @@ func init() {
 	CmdNetwork.AddCommand(forward.CmdPortForward)
 }
 
-// Register attaches CmdNetwork to parent, adding the "load-balancer" sub
-// command only when the load-balancer feature flag is enabled.
-func Register(parent *cobra.Command, flags *openfeature.Client) {
-	enabledLoadBalancer, _ := flags.BooleanValue(context.Background(), "features.compute.network.load_balancer", false, openfeature.EvaluationContext{})
-	if enabledLoadBalancer {
-		load_balancer.CmdLoadBalancer.GroupID = networkSubCommandsGroupId
-		CmdNetwork.AddCommand(load_balancer.CmdLoadBalancer)
-	}
-	enabledPeeringGroup, _ := flags.BooleanValue(context.Background(), "features.compute.network.peering", false, openfeature.EvaluationContext{})
-	if enabledPeeringGroup {
-		peering_group.CmdPeeringGroup.GroupID = networkSubCommandsGroupId
-		CmdNetwork.AddCommand(peering_group.CmdPeeringGroup)
-	}
+// Register attaches CmdNetwork, including its load-balancer and peering sub
+// commands, to parent.
+func Register(parent *cobra.Command) {
+	load_balancer.CmdLoadBalancer.GroupID = networkSubCommandsGroupId
+	CmdNetwork.AddCommand(load_balancer.CmdLoadBalancer)
+	peering_group.CmdPeeringGroup.GroupID = networkSubCommandsGroupId
+	CmdNetwork.AddCommand(peering_group.CmdPeeringGroup)
 	parent.AddCommand(CmdNetwork)
 }
