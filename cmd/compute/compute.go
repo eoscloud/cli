@@ -1,7 +1,6 @@
 package compute
 
 import (
-	"github.com/open-feature/go-sdk/openfeature"
 	"github.com/spf13/cobra"
 	"go.eoscloud.io/cli/cmd/compute/block"
 	"go.eoscloud.io/cli/cmd/compute/district"
@@ -41,8 +40,8 @@ var realmStats = command.NewNoIDNoInputExecuteCommand[model.Statistics, model.St
 	getRealmListAPICall,
 )
 
-func Register(parent *cobra.Command, flags *openfeature.Client) {
-	network.Register(Compute, flags)
+func Register(parent *cobra.Command) {
+	network.Register(Compute)
 	Compute.AddCommand(vm.CmdVirtualMachine)
 	Compute.AddCommand(block.CmdBlock)
 	Compute.AddCommand(district.CmdDistrict)
