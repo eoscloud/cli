@@ -1,3 +1,9 @@
+# [0.18.0](https://github.com/eoscloud/cli/compare/v0.17.2...v0.18.0) - 2026-10-21
+
+### 🚀 Features
+
+- _(compute)_ Load balancer and peering groups general availibility (#5) [_(7f92bb7)_](https://github.com/eoscloud/cli/commit/7f92bb7f8ac368d6fffe976b7ec49632fe0b544c)
+
 # [0.17.2](https://github.com/eoscloud/cli/compare/v0.17.1...v0.17.2) - 2026-10-20
 
 ### 🐛 Bug Fixes
