@@ -1,3 +1,9 @@
+# [0.18.2](https://github.com/eoscloud/cli/compare/v0.18.1...v0.18.2) - 2026-10-23
+
+### 🐛 Bug Fixes
+
+- execute postinstall on macos only (#9) [_(b503f77)_](https://github.com/eoscloud/cli/commit/b503f779f66947e7a6b76bb8bfed309559dc1d5f)
+
 # [0.18.1](https://github.com/eoscloud/cli/compare/v0.18.0...v0.18.1) - 2026-10-23
 
 ### 🐛 Bug Fixes
