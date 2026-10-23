@@ -1,3 +1,9 @@
+# [0.18.1](https://github.com/eoscloud/cli/compare/v0.18.0...v0.18.1) - 2026-10-23
+
+### 🐛 Bug Fixes
+
+- postflight warnings via homebrew (#7) [_(07fe768)_](https://github.com/eoscloud/cli/commit/07fe76812d4ce8dfb6a007c5547c74c3e6bb62e6)
+
 # [0.18.0](https://github.com/eoscloud/cli/compare/v0.17.2...v0.18.0) - 2026-10-21
 
 ### 🚀 Features
