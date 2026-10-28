@@ -59,7 +59,7 @@ var loginCmd = &cobra.Command{
 		}
 
 		// perform login - just call anything without a realm
-		if _, err := client.Instance.Compute.Product.List(cmd.Context(), url.Values{}); err != nil {
+		if _, err := client.Instance.Compute.VMProduct.List(cmd.Context(), url.Values{}); err != nil {
 			_, _ = cmd.ErrOrStderr().Write([]byte("Login failed.\n"))
 			_, _ = fmt.Fprintf(cmd.ErrOrStderr(),
 				"Login to '%s' failed with error: '%s'.\n",
