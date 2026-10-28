@@ -46,7 +46,7 @@ func Register(parent *cobra.Command) {
 	Compute.AddCommand(block.CmdBlock)
 	Compute.AddCommand(district.CmdDistrict)
 	Compute.AddCommand(volume.CmdVolume)
-	Compute.AddCommand(product.CmdVMProduct)
+	Compute.AddCommand(product.CmdProduct)
 	Compute.AddCommand(realmStats.GetCommand())
 	parent.AddCommand(Compute)
 }

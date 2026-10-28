@@ -7,7 +7,6 @@ import (
 	"go.eoscloud.io/cli/internal/client"
 	"go.eoscloud.io/cli/internal/command"
 	"go.eoscloud.io/go-eoscloud/eoscloud/compute/model"
-	objectstoragemodel "go.eoscloud.io/go-eoscloud/eoscloud/object_storage/model"
 	"go.eoscloud.io/go-eoscloud/pkg/api"
 )
 
@@ -59,8 +58,8 @@ func BuildComputeFlagCompletions(
 	)
 
 	command.AttachCompletionFunc(
-		func() api.Lister[model.Product] {
-			return client.Instance.Compute.Product
+		func() api.Lister[model.VMProduct] {
+			return client.Instance.Compute.VMProduct
 		},
 		"product-id",
 		filters,
@@ -68,8 +67,8 @@ func BuildComputeFlagCompletions(
 	)
 
 	command.AttachCompletionFunc(
-		func() api.Lister[objectstoragemodel.District] {
-			return client.Instance.ObjectStorage.District
+		func() api.Lister[model.District] {
+			return client.Instance.Compute.District
 		},
 		"district-id",
 		filters,

@@ -2,6 +2,7 @@ package load_balancer
 
 import (
 	"net/url"
+	"strconv"
 
 	"github.com/spf13/cobra"
 	"go.eoscloud.io/cli/cmd/compute/completion"
@@ -39,6 +40,17 @@ func getLoadBalancerCRUDClient() api.CRUDClient[
 func init() {
 	flagFilters := map[string]url.Values{}
 	flagCompletions := completion.BuildComputeFlagCompletions(flagFilters)
+	flagCompletions["ip-family"] = command.BuildStaticCompletionFunc(
+		strconv.Itoa(int(model.IpFamily4)),
+		strconv.Itoa(int(model.IpFamily6)),
+	)
+	// load balancers target a vm group
+	flagCompletions["target-group-id"] = command.BuildObjectIDCompletionFunc(
+		func() api.Lister[model.VMGroup] {
+			return client.Instance.Compute.VMGroup
+		},
+		url.Values{},
+	)
 
 	var crud = command.NewCRUDCommand[
 		model.LoadBalancer,
