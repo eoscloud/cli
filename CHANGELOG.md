@@ -1,3 +1,9 @@
+# [0.19.0](https://github.com/eoscloud/cli/compare/v0.18.2...v0.19.0) - 2026-10-28
+
+### 🚀 Features
+
+- _(compute)_ Add new product commands and deprecate generic products (#11) [_(d9c06fa)_](https://github.com/eoscloud/cli/commit/d9c06fa2d5203c3233bce99171bac6d44935d117)
+
 # [0.18.2](https://github.com/eoscloud/cli/compare/v0.18.1...v0.18.2) - 2026-10-23
 
 ### 🐛 Bug Fixes
