@@ -113,3 +113,10 @@ func TestPrettyFormatTableObjectUnlimitedWidth(t *testing.T) {
 	require.NoError(t, prettyFormatTableObject(buf, map[string]any{"name": value}, 0))
 	assert.Contains(t, buf.String(), value)
 }
+
+func TestPrettyFormatTableObjectKeepsLongSentenceOnOneLine(t *testing.T) {
+	buf := &strings.Builder{}
+	value := strings.TrimSpace(strings.Repeat("Highly available S3 compatible storage, ", 4))
+	require.NoError(t, prettyFormatTableObject(buf, map[string]any{"description": value}, 200))
+	assert.Contains(t, pterm.RemoveColorFromString(buf.String()), value)
+}

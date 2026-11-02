@@ -14,9 +14,10 @@ const (
 )
 
 var CmdObjectStorageProduct = &cobra.Command{
-	Use:   "product",
-	Short: "product",
-	Long:  `eos cloud object storage product commands`,
+	Use:        "product",
+	Short:      "product",
+	Long:       `eos cloud object storage product commands`,
+	Deprecated: "use bucket-product instead",
 	RunE: func(cmd *cobra.Command, args []string) error {
 		return cmd.Help()
 	},
@@ -24,13 +25,13 @@ var CmdObjectStorageProduct = &cobra.Command{
 
 func getListObjectStorageProductsAPICall() func() api.Lister[model.Product] {
 	return func() api.Lister[model.Product] {
-		return client.Instance.ObjectStorage.Product
+		return client.Instance.ObjectStorage.Product //nolint:staticcheck // deprecated command kept for compatibility, see bucket-product
 	}
 }
 
 func getProductAPICall() func() api.Getter[model.Product] {
 	return func() api.Getter[model.Product] {
-		return client.Instance.ObjectStorage.Product
+		return client.Instance.ObjectStorage.Product //nolint:staticcheck // deprecated command kept for compatibility, see bucket-product
 	}
 }
 
