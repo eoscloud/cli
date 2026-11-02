@@ -10,7 +10,7 @@ import (
 	"github.com/mattn/go-runewidth"
 	"github.com/pterm/pterm"
 	orderedmap "github.com/wk8/go-ordered-map/v2"
-	"go.yaml.in/yaml/v4"
+	"go.yaml.in/yaml/v3"
 )
 
 func toMap(data interface{}) (map[string]any, error) {

@@ -25,7 +25,7 @@ func BuildObjectStorageFlagCompletions(
 	)
 	command.AttachCompletionFunc(
 		func() api.Lister[model.Product] {
-			return client.Instance.ObjectStorage.Product
+			return client.Instance.ObjectStorage.BucketProduct
 		},
 		"product-id",
 		filters,

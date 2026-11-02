@@ -288,4 +288,13 @@ func TestGetValueString(t *testing.T) {
 		assert.Equal(t, "disk_size: 1000000", getValueString(value))
 		assert.Equal(t, "- 1000000", getValueString([]any{float64(1000000)}))
 	})
+
+	// Wrapping is left to the table renderer; the encoder must not fold long
+	// strings at its own line width.
+	t.Run("long strings are not folded", func(t *testing.T) {
+		long := strings.TrimSpace(strings.Repeat("word ", 30))
+		assert.Equal(t, long, getValueString(long))
+		assert.Equal(t, "description: "+long, getValueString(map[string]any{"description": long}))
+		assert.Equal(t, "- "+long, getValueString([]any{long}))
+	})
 }
