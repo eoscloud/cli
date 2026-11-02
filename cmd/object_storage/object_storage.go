@@ -3,7 +3,6 @@ package objectstorage
 import (
 	"github.com/spf13/cobra"
 	"go.eoscloud.io/cli/cmd/object_storage/bucket"
-	"go.eoscloud.io/cli/cmd/object_storage/bucket_product"
 	"go.eoscloud.io/cli/cmd/object_storage/district"
 	"go.eoscloud.io/cli/cmd/object_storage/product"
 	"go.eoscloud.io/cli/cmd/object_storage/user"
@@ -41,7 +40,6 @@ var realmStats = command.NewNoIDNoInputExecuteCommand[model.Statistics, model.St
 
 func Register(parent *cobra.Command) {
 	ObjectStorage.AddCommand(product.CmdObjectStorageProduct)
-	ObjectStorage.AddCommand(bucket_product.CmdBucketProduct)
 	ObjectStorage.AddCommand(district.CmdObjectStorageDistrict)
 	ObjectStorage.AddCommand(user.CmdUser)
 	ObjectStorage.AddCommand(bucket.CmdBucket)
