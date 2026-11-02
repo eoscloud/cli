@@ -1,3 +1,9 @@
+# [0.20.0](https://github.com/eoscloud/cli/compare/v0.19.0...v0.20.0) - 2026-11-02
+
+### 🚀 Features
+
+- Use object storage bucket-products endpoint (#13) [_(5d3fa0a)_](https://github.com/eoscloud/cli/commit/5d3fa0a346ec8e9919c968a08dbf5844d0bec30a)
+
 # [0.19.0](https://github.com/eoscloud/cli/compare/v0.18.2...v0.19.0) - 2026-10-28
 
 ### 🚀 Features
