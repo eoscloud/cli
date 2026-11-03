@@ -22,26 +22,26 @@ var CmdBucketProduct = &cobra.Command{
 	},
 }
 
-func getListBucketProductsAPICall() func() api.Lister[model.Product] {
-	return func() api.Lister[model.Product] {
+func getListBucketProductsAPICall() func() api.Lister[model.BucketProduct] {
+	return func() api.Lister[model.BucketProduct] {
 		return client.Instance.ObjectStorage.BucketProduct
 	}
 }
 
-func getBucketProductAPICall() func() api.Getter[model.Product] {
-	return func() api.Getter[model.Product] {
+func getBucketProductAPICall() func() api.Getter[model.BucketProduct] {
+	return func() api.Getter[model.BucketProduct] {
 		return client.Instance.ObjectStorage.BucketProduct
 	}
 }
 
 func init() {
 	var bucketProductComposite = command.NewCompositeCommand(
-		command.NewListCommand[any, model.Product](
+		command.NewListCommand[any, model.BucketProduct](
 			service,
 			component,
 			getListBucketProductsAPICall(),
 		),
-		command.NewGetCommand[any, model.Product](
+		command.NewGetCommand[any, model.BucketProduct](
 			service,
 			component,
 			getBucketProductAPICall(),
