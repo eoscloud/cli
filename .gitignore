@@ -29,3 +29,5 @@ go.work.sum
 
 dist/
 completions/
+
+.DS_Store

@@ -16,7 +16,7 @@ linters:
         # Unchecked errors are already reported by errcheck.
         - G104
         # Reading files the user names (flags, uploads, the token store) is
-        # what the CLI, the MCP server and the provider are for.
+        # what this CLI is for.
         - G304
   exclusions:
     rules:

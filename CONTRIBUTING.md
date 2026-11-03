@@ -4,8 +4,7 @@ Thanks for your interest in eosctl.
 
 ## Before you start
 
-- **Bugs and feature requests:** open an issue using one of the forms.
-  Please search existing issues first.
+- **Bugs and feature requests:** open an issue. Please search existing issues first.
 - **Security issues:** never open a public issue. See [SECURITY.md](SECURITY.md).
 - **Questions and support:** see
   [SUPPORT.md](https://github.com/eoscloud/.github/blob/main/SUPPORT.md).
@@ -66,8 +65,7 @@ Sign off every commit:
 git commit -s
 ```
 
-This adds a `Signed-off-by: Your Name <you@example.com>` line. A CI check
-rejects pull requests with commits that are not signed off.
+This adds a `Signed-off-by: Your Name <you@example.com>` line.
 
 ## License
 

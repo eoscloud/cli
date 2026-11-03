@@ -63,12 +63,14 @@ checksum:
 
 signs:
   - artifacts: checksum
+    # The passphrase goes in on stdin, not as an argument visible in the process list.
+    stdin: "{{ .Env.GPG_PASSPHRASE }}"
     args:
       - "--batch"
       - "--local-user"
       - "{{ .Env.GPG_FINGERPRINT }}"
-      - "--passphrase"
-      - "{{ .Env.GPG_PASSPHRASE }}"
+      - "--passphrase-fd"
+      - "0"
       - "--pinentry-mode"
       - "loopback"
       - "--output"

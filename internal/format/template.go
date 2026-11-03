@@ -1,8 +1,9 @@
 package format
 
 import (
-	"html/template"
+	"fmt"
 	"io"
+	"text/template"
 )
 
 func PrettyFormatTemplate[T any](writer io.Writer, text string, data T) error {
@@ -10,11 +11,7 @@ func PrettyFormatTemplate[T any](writer io.Writer, text string, data T) error {
 	if mapErr != nil {
 		return mapErr
 	}
-	if execErr := template.Must(template.New("t").Parse(text)).Execute(writer, plainIntegers(res)); execErr != nil {
-		return execErr
-	}
-	_, wErr := writer.Write([]byte{'\n'})
-	return wErr
+	return executeTemplate(writer, text, plainIntegers(res))
 }
 
 func PrettyFormatListTemplate(writer io.Writer, text string, data any) error {
@@ -22,8 +19,17 @@ func PrettyFormatListTemplate(writer io.Writer, text string, data any) error {
 	if listErr != nil {
 		return listErr
 	}
+	return executeTemplate(writer, text, plainIntegers(res))
+}
 
-	if execErr := template.Must(template.New("t").Parse(text)).Execute(writer, plainIntegers(res)); execErr != nil {
+// executeTemplate renders with text/template: the output is a terminal, not
+// HTML, so values must not be HTML-escaped. A bad template is an error.
+func executeTemplate(writer io.Writer, text string, data any) error {
+	tmpl, parseErr := template.New("t").Parse(text)
+	if parseErr != nil {
+		return fmt.Errorf("parse template: %w", parseErr)
+	}
+	if execErr := tmpl.Execute(writer, data); execErr != nil {
 		return execErr
 	}
 	_, wErr := writer.Write([]byte{'\n'})

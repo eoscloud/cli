@@ -147,9 +147,7 @@ func TestPrettyFormatTemplate(t *testing.T) {
 	t.Run("invalid template returns error", func(t *testing.T) {
 		buf := &bytes.Buffer{}
 		data := map[string]any{"name": "vm1"}
-		assert.Panics(t, func() {
-			_ = PrettyFormatTemplate(buf, "{{.invalid", data)
-		})
+		assert.Error(t, PrettyFormatTemplate(buf, "{{.invalid", data))
 	})
 }
 
@@ -297,4 +295,22 @@ func TestGetValueString(t *testing.T) {
 		assert.Equal(t, "description: "+long, getValueString(map[string]any{"description": long}))
 		assert.Equal(t, "- "+long, getValueString([]any{long}))
 	})
+}
+
+func TestTemplateNoHTMLEscaping(t *testing.T) {
+	data := map[string]any{"name": `a&b "q" <x>`}
+	buf := new(bytes.Buffer)
+	require.NoError(t, PrettyFormatTemplate(buf, "{{.name}}", data))
+	assert.Equal(t, "a&b \"q\" <x>\n", buf.String())
+
+	buf.Reset()
+	require.NoError(t, PrettyFormatListTemplate(buf, "{{range .}}{{.name}}{{end}}", []any{data}))
+	assert.Equal(t, "a&b \"q\" <x>\n", buf.String())
+}
+
+func TestTemplateParseErrorReturned(t *testing.T) {
+	err := PrettyFormatTemplate(new(bytes.Buffer), "{{.bad", map[string]any{})
+	require.ErrorContains(t, err, "parse template")
+	err = PrettyFormatListTemplate(new(bytes.Buffer), "{{.bad", []any{map[string]any{}})
+	require.ErrorContains(t, err, "parse template")
 }

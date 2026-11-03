@@ -7,7 +7,6 @@ import (
 	"github.com/spf13/cobra"
 	"github.com/spf13/viper"
 	"go.eoscloud.io/cli/internal/client"
-	"go.eoscloud.io/go-eoscloud/pkg/auth"
 )
 
 var loginCmd = &cobra.Command{
@@ -42,18 +41,9 @@ var loginCmd = &cobra.Command{
 			return nil
 		}
 
-		// Device flow configured
-		tokenStoreDir := viper.GetString(client.ViperKeyTokenStoreDir)
-		store := auth.NewTokenStore(client.KeyRingServiceNameDeviceFlow, tokenStoreDir)
-		token, loadErr := store.Get(auth.DefaultClientCredentialsFlowTokenKey)
-		if loadErr != nil && token != "" {
-			_, _ = fmt.Fprintln(
-				cmd.ErrOrStderr(),
-				"Device flow configured and already logged in, run: 'eosctl logout'",
-			)
-			return nil
-		}
-
+		// Device flow: a stored token is reused by the SDK, otherwise the
+		// device flow starts. The SDK's token key is not exported, so there is
+		// no separate "already logged in" check here.
 		if err := client.InitializeEosClient(cmd, Version); err != nil {
 			return err
 		}
