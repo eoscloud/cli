@@ -161,8 +161,8 @@ func prettyFormatTableObject[T any](writer io.Writer, data T, totalWidth int) er
 	tableData = append(tableData, header)
 	for pair := properties.Oldest(); pair != nil; pair = pair.Next() {
 		row := []string{
-			wrapCell(pair.Key, propertyWidth),
-			wrapCell(getValueString(pair.Value), valueWidth),
+			wrapCell(SanitizeTerminal(pair.Key), propertyWidth),
+			wrapCell(SanitizeTerminalLines(getValueString(pair.Value)), valueWidth),
 		}
 		tableData = append(tableData, row)
 	}

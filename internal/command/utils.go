@@ -74,16 +74,19 @@ func handleAPIError(resultErr error) error {
 			if displayErr := format.DisplayObject(buf, format.TABLE, "", apiError); displayErr != nil {
 				return displayErr
 			}
-			return errors.New(buf.String())
+			return errors.New(format.SanitizeTerminalLines(buf.String()))
 		}
 		if unexpectedStatusErr, ok := errors.AsType[*api.UnexpectedHttpStatusError](resultErr); ok {
 			buf := new(bytes.Buffer)
 			if displayErr := format.DisplayObject(buf, format.TABLE, "", unexpectedStatusErr); displayErr != nil {
 				return displayErr
 			}
-			return errors.New(buf.String())
+			return errors.New(format.SanitizeTerminalLines(buf.String()))
 		}
 
+		if msg := resultErr.Error(); format.SanitizeTerminalLines(msg) != msg {
+			return errors.New(format.SanitizeTerminalLines(msg))
+		}
 		return resultErr
 	}
 	return nil
