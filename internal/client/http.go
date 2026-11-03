@@ -3,6 +3,8 @@ package client
 import (
 	"fmt"
 	"net/http"
+	"net/url"
+	"slices"
 	"strings"
 	"time"
 
@@ -12,7 +14,7 @@ import (
 // NewSentryHTTPClient returns an *http.Client whose transport creates a Sentry
 // child span for every outgoing request. The span records:
 //   - http.duration_ms - round-trip duration in milliseconds
-//   - http.query.<key> - each query parameter as a separate data field
+//   - http.query.keys - sorted, comma-joined query parameter names (never values)
 //   - http.request.method, server.address, server.port
 //   - http.response.status_code, http.response_content_length
 //
@@ -43,7 +45,11 @@ func (t *sentryRoundTripper) RoundTrip(req *http.Request) (*http.Response, error
 		return t.wrapped.RoundTrip(req)
 	}
 
-	cleanURL := req.URL.Redacted()
+	// Strip the query: values may carry user data. Only the keys are recorded.
+	stripped := *req.URL
+	stripped.RawQuery = ""
+	stripped.Fragment = ""
+	cleanURL := stripped.Redacted()
 	span := parentSpan.StartChild(
 		"http.client",
 		sentry.WithDescription(fmt.Sprintf("%s %s", req.Method, cleanURL)),
@@ -54,8 +60,8 @@ func (t *sentryRoundTripper) RoundTrip(req *http.Request) (*http.Response, error
 	span.SetData("server.address", req.URL.Hostname())
 	span.SetData("server.port", req.URL.Port())
 
-	for key, values := range req.URL.Query() {
-		span.SetData("http.query."+key, strings.Join(values, ","))
+	if keys := queryKeys(req.URL.Query()); keys != "" {
+		span.SetData("http.query.keys", keys)
 	}
 
 	req.Header.Add(sentry.SentryBaggageHeader, span.ToBaggage())
@@ -89,4 +95,13 @@ func SentryHeaders() http.Header {
 		h.Add(sentry.SentryBaggageHeader, hub.GetBaggage())
 	}
 	return h
+}
+
+func queryKeys(q url.Values) string {
+	keys := make([]string, 0, len(q))
+	for k := range q {
+		keys = append(keys, k)
+	}
+	slices.Sort(keys)
+	return strings.Join(keys, ",")
 }

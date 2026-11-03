@@ -210,10 +210,17 @@ eosctl compute vm exec <vm-id> "cat /etc/os-release" | grep ^NAME=
 ## Error reporting
 
 Release builds (Homebrew, APT, release archives, container image) report
-errors and performance traces of eosctl to eos with Sentry, including the
-signed-in user, to find and fix problems. Builds from source (`go build`,
-`go install`) report nothing: the reporting endpoint is only set when the
-releases are built.
+errors and a 10% sample of performance traces of eosctl to eos with Sentry,
+to find and fix problems. Reports contain the error or panic, the eosctl
+version and environment, the request method, host and path of API calls
+(only the names of query parameters, never their values) and timings. User
+information such as the signed-in user or IP address is not collected on
+purpose.
+
+To opt out, set `EOS_NO_TELEMETRY` to any value other than `0` or `false`
+(for example `EOS_NO_TELEMETRY=1`), or set `DO_NOT_TRACK=1`. Nothing is then
+sent. Builds from source (`go build`, `go install`) report nothing: the
+reporting endpoint is only set when the releases are built.
 
 ## Development
 
