@@ -2,7 +2,9 @@ package client
 
 import (
 	"context"
+	"errors"
 	"fmt"
+	"net/url"
 	"strings"
 
 	"github.com/spf13/cobra"
@@ -28,8 +30,14 @@ var Instance *eoscloud.Client
 
 // InitializeEosClient creates Instance; version is reported to the API in the User-Agent.
 func InitializeEosClient(cmd *cobra.Command, version string) error {
-	serviceBaseURL := ServiceBaseURL()
+	if baseDomain := viper.GetString(ViperKeyBaseDomain); !IsValidDomain(baseDomain) {
+		return fmt.Errorf("invalid base domain %q", baseDomain)
+	}
 	authBaseURL := viper.GetString(ViperKeyAuthBaseURL)
+	if err := validateAuthBaseURL(authBaseURL); err != nil {
+		return err
+	}
+	serviceBaseURL := ServiceBaseURL()
 	clientID := viper.GetString(ViperKeyClientID)
 	clientSecret := viper.GetString(ViperKeyClientSecret)
 	tokenStoreDir := viper.GetString(ViperKeyTokenStoreDir)
@@ -87,5 +95,22 @@ func InitializeEosClient(cmd *cobra.Command, version string) error {
 	options = append(options, userAgent)
 
 	Instance = eoscloud.NewClient(options...)
+	return nil
+}
+
+// validateAuthBaseURL accepts an empty value (derived from the base domain)
+// or an https URL with a host, so credentials never go to a plain-text or
+// malformed endpoint.
+func validateAuthBaseURL(raw string) error {
+	if raw == "" {
+		return nil
+	}
+	u, err := url.Parse(raw)
+	if err != nil {
+		return fmt.Errorf("invalid auth base URL: %w", err)
+	}
+	if u.Scheme != "https" || u.Hostname() == "" {
+		return errors.New("invalid auth base URL: must be an https URL with a host")
+	}
 	return nil
 }
