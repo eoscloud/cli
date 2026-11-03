@@ -197,10 +197,17 @@ func writeConfigWithoutDefaults() error {
 	if err := os.MkdirAll(filepath.Dir(target), paths.DirMode); err != nil {
 		return err
 	}
+	// viper creates new files as 0644 and the file can hold an OAuth2 client
+	// secret, so create it with the right mode first; truncating keeps the mode.
+	if f, err := os.OpenFile(target, os.O_CREATE|os.O_WRONLY|os.O_EXCL, paths.FileMode); err == nil {
+		_ = f.Close()
+	} else if !errors.Is(err, fs.ErrExist) {
+		return err
+	}
 	if err := cfg.WriteConfig(); err != nil {
 		return err
 	}
 
-	// viper writes 0644; the file can hold an OAuth2 client secret.
+	// An existing file may have wider permissions from an older version.
 	return os.Chmod(target, paths.FileMode)
 }
