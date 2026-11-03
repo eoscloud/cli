@@ -1,3 +1,11 @@
+# [0.20.2](https://github.com/eoscloud/cli/compare/v0.20.1...v0.20.2) - 2026-11-03
+
+### 🐛 Bug Fixes
+
+- _(deps)_ update go-eoscloud to v0.3.2 (#21) [_(e1d18fb)_](https://github.com/eoscloud/cli/commit/e1d18fb79d9872ea879deaef3f0041b3c011c5f0)
+
+- validate config, limit telemetry and clean up output (#19) [_(c2fb0d1)_](https://github.com/eoscloud/cli/commit/c2fb0d1ccb5c923665ff1f06441174da33cc694a)
+
 # [0.20.1](https://github.com/eoscloud/cli/compare/v0.20.0...v0.20.1) - 2026-11-03
 
 ### 🐛 Bug Fixes
