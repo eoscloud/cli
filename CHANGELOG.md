@@ -1,3 +1,11 @@
+# [0.20.1](https://github.com/eoscloud/cli/compare/v0.20.0...v0.20.1) - 2026-11-03
+
+### 🐛 Bug Fixes
+
+- Remove deprecated product commands (#17) [_(4e92732)_](https://github.com/eoscloud/cli/commit/4e92732e5fab7be04c044bf8df41bd83d6f2e773)
+
+- avoid SIGPIPE in release scripts (#15) [_(50b8987)_](https://github.com/eoscloud/cli/commit/50b8987e4d73d5659da8c4494a23cd520a257e4d)
+
 # [0.20.0](https://github.com/eoscloud/cli/compare/v0.19.0...v0.20.0) - 2026-11-02
 
 ### 🚀 Features
