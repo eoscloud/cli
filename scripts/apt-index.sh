@@ -74,9 +74,10 @@ apt-ftparchive \
   -o APT::FTPArchive::Release::Components=main \
   -o APT::FTPArchive::Release::Architectures="${archs[*]}" \
   release . > Release
-gpg_args=(--batch --yes --pinentry-mode loopback --passphrase "$GPG_PASSPHRASE" --local-user "$GPG_FINGERPRINT")
-gpg "${gpg_args[@]}" --clearsign --output InRelease Release
-gpg "${gpg_args[@]}" --armor --detach-sign --output Release.gpg Release
+gpg_args=(--batch --yes --pinentry-mode loopback --passphrase-fd 3 --local-user "$GPG_FINGERPRINT")
+# The passphrase is passed on fd 3, not as an argument visible in the process list.
+gpg "${gpg_args[@]}" --clearsign --output InRelease Release 3<<<"$GPG_PASSPHRASE"
+gpg "${gpg_args[@]}" --armor --detach-sign --output Release.gpg Release 3<<<"$GPG_PASSPHRASE"
 
 out="$work/out"
 mkdir -p "$out"
