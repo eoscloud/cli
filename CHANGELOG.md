@@ -1,3 +1,9 @@
+# [0.21.0](https://github.com/eoscloud/cli/compare/v0.20.2...v0.21.0) - 2026-11-05
+
+### 🚀 Features
+
+- _(compute)_ Add category field and remove deprecated optimization … (#22) [_(405b434)_](https://github.com/eoscloud/cli/commit/405b434be26b714767c51d156e082205ae16ea14)
+
 # [0.20.2](https://github.com/eoscloud/cli/compare/v0.20.1...v0.20.2) - 2026-11-03
 
 ### 🐛 Bug Fixes
