@@ -14,9 +14,9 @@ const (
 )
 
 var CmdLoadBalancerProduct = &cobra.Command{
-	Use:   "loadbalancer",
-	Short: "load balancer product",
-	Long:  `eos cloud compute load balancer product commands`,
+	Use:   "load-balancer",
+	Short: "Manage compute load-balancer products",
+	Long:  `Manage eos cloud compute load-balancer products.`,
 	RunE: func(cmd *cobra.Command, args []string) error {
 		return cmd.Help()
 	},

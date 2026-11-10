@@ -8,7 +8,7 @@ import (
 	"go.eoscloud.io/cli/cmd/compute/network/acl"
 	"go.eoscloud.io/cli/cmd/compute/network/forward"
 	"go.eoscloud.io/cli/cmd/compute/network/ip"
-	"go.eoscloud.io/cli/cmd/compute/network/load_balancer"
+	"go.eoscloud.io/cli/cmd/compute/network/loadbalancer"
 	"go.eoscloud.io/cli/cmd/compute/network/peering_group"
 	"go.eoscloud.io/cli/internal/adapter"
 	"go.eoscloud.io/cli/internal/client"
@@ -100,8 +100,8 @@ func init() {
 // Register attaches CmdNetwork, including its load-balancer and peering sub
 // commands, to parent.
 func Register(parent *cobra.Command) {
-	load_balancer.CmdLoadBalancer.GroupID = networkSubCommandsGroupId
-	CmdNetwork.AddCommand(load_balancer.CmdLoadBalancer)
+	loadbalancer.CmdLoadBalancer.GroupID = networkSubCommandsGroupId
+	CmdNetwork.AddCommand(loadbalancer.CmdLoadBalancer)
 	peering_group.CmdPeeringGroup.GroupID = networkSubCommandsGroupId
 	CmdNetwork.AddCommand(peering_group.CmdPeeringGroup)
 	parent.AddCommand(CmdNetwork)
