@@ -1,3 +1,9 @@
+# [0.21.2](https://github.com/eoscloud/cli/compare/v0.21.1...v0.21.2) - 2026-11-10
+
+### ⏩ CI/CD
+
+- install APT tooling before building the APT index (#26) [_(174d556)_](https://github.com/eoscloud/cli/commit/174d5560f4274c688c5cae98c248502ce2b33a6a)
+
 # [0.21.1](https://github.com/eoscloud/cli/compare/v0.21.0...v0.21.1) - 2026-11-10
 
 ### 🐛 Bug Fixes
