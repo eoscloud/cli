@@ -1,3 +1,9 @@
+# [0.21.1](https://github.com/eoscloud/cli/compare/v0.21.0...v0.21.1) - 2026-11-10
+
+### 🐛 Bug Fixes
+
+- Consistent naming of load-balancer (#24) [_(ca69b9f)_](https://github.com/eoscloud/cli/commit/ca69b9f41afd3ce9d48eb3c7d82edb427a023c4d)
+
 # [0.21.0](https://github.com/eoscloud/cli/compare/v0.20.2...v0.21.0) - 2026-11-05
 
 ### 🚀 Features
