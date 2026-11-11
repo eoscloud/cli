@@ -1,3 +1,15 @@
+# [0.21.3](https://github.com/eoscloud/cli/compare/v0.21.2...v0.21.3) - 2026-11-11
+
+### 🐛 Bug Fixes
+
+- _(deps)_ update go-eoscloud to v0.4.3 (#31) [_(10c9641)_](https://github.com/eoscloud/cli/commit/10c96413e730613ba992f16a3c46989f929db06a)
+
+### ⏩ CI/CD
+
+- remove unneeded comment from internal-release.sh (#30) [_(f216a4b)_](https://github.com/eoscloud/cli/commit/f216a4b57c13cd4507c116dbcfaee9a479cc97e4)
+
+- parse the internal release id without a pipe (#28) [_(e8bf813)_](https://github.com/eoscloud/cli/commit/e8bf813de2ec2c0b11cac3c89312c60996b765bf)
+
 # [0.21.2](https://github.com/eoscloud/cli/compare/v0.21.1...v0.21.2) - 2026-11-10
 
 ### ⏩ CI/CD
