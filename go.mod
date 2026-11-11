@@ -2,7 +2,7 @@ module go.eoscloud.io/cli
 
 go 1.27
 
-toolchain go1.27.3
+toolchain go1.27.4
 
 require (
 	github.com/getsentry/sentry-go v0.50.0
@@ -14,7 +14,7 @@ require (
 	github.com/spf13/viper v1.21.0
 	github.com/stretchr/testify v1.12.1
 	github.com/wk8/go-ordered-map/v2 v2.1.8
-	go.eoscloud.io/go-eoscloud v0.4.2
+	go.eoscloud.io/go-eoscloud v0.4.3
 	go.yaml.in/yaml/v3 v3.0.6
 	golang.org/x/oauth2 v0.38.0
 	golang.org/x/sys v0.50.0

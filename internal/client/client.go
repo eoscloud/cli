@@ -1,18 +1,17 @@
 package client
 
 import (
-	"context"
 	"errors"
 	"fmt"
 	"net/url"
 	"strings"
+	"time"
 
 	"github.com/spf13/cobra"
 	"github.com/spf13/viper"
 	"go.eoscloud.io/go-eoscloud/eoscloud"
 	"go.eoscloud.io/go-eoscloud/pkg/api"
 	"go.eoscloud.io/go-eoscloud/pkg/auth"
-	"golang.org/x/oauth2"
 )
 
 const (
@@ -48,7 +47,9 @@ func InitializeEosClient(cmd *cobra.Command, version string) error {
 	}
 
 	httpClient := NewSentryHTTPClient(nil)
-	ctx := context.WithValue(cmd.Context(), oauth2.HTTPClient, httpClient)
+	httpClient.Timeout = 60 * time.Second
+	options = append(options, api.WithHTTPClient(httpClient))
+	ctx := cmd.Context()
 
 	// if clientSecret is set and is not DefaultClientSecret, use ClientCredentials flow
 	if clientSecret != "" && clientID != DefaultClientID {
