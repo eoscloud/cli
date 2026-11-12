@@ -1,3 +1,9 @@
+# [0.21.4](https://github.com/eoscloud/cli/compare/v0.21.3...v0.21.4) - 2026-11-12
+
+### 🐛 Bug Fixes
+
+- Correct console and exec calls via go-eoscloud upgrade (#32) [_(809e478)_](https://github.com/eoscloud/cli/commit/809e478fcdf8ee51d453e6314a90989d0ad5d1b0)
+
 # [0.21.3](https://github.com/eoscloud/cli/compare/v0.21.2...v0.21.3) - 2026-11-11
 
 ### 🐛 Bug Fixes
