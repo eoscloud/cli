@@ -104,6 +104,10 @@ func init() {
 		},
 	}
 	flagCompletions := completion.BuildComputeFlagCompletions(flagFilters)
+	flagCompletions["storage-type"] = command.BuildStaticCompletionFunc(
+		string(model.StorageTypeStandard),
+		string(model.StorageTypeLocal),
+	)
 
 	var volumeCompositeCommand = command.NewCompositeCommand(
 		// Volume CRUD commands
