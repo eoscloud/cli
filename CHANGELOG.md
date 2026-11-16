@@ -1,3 +1,13 @@
+# [0.22.0](https://github.com/eoscloud/cli/compare/v0.21.4...v0.22.0) - 2026-11-16
+
+### 🚀 Features
+
+- local storage support (#34) [_(5f38852)_](https://github.com/eoscloud/cli/commit/5f388529d21c2c1daf2541fb4a09a9f1819709ce)
+
+### 🐛 Bug Fixes
+
+- Update go-eoscloud to fix device flow token namespace (#36) [_(61cd764)_](https://github.com/eoscloud/cli/commit/61cd764cdea3e11960a488f17b68578538fbb457)
+
 # [0.21.4](https://github.com/eoscloud/cli/compare/v0.21.3...v0.21.4) - 2026-11-12
 
 ### 🐛 Bug Fixes
