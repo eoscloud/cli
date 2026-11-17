@@ -1,3 +1,9 @@
+# [0.23.0](https://github.com/eoscloud/cli/compare/v0.22.0...v0.23.0) - 2026-11-17
+
+### 🚀 Features
+
+- _(object-storage)_ Add missing fields via go-eoscloud update (#37) [_(3e94232)_](https://github.com/eoscloud/cli/commit/3e9423222ec3ffc2b040cf6be695fb3c080b091f)
+
 # [0.22.0](https://github.com/eoscloud/cli/compare/v0.21.4...v0.22.0) - 2026-11-16
 
 ### 🚀 Features
