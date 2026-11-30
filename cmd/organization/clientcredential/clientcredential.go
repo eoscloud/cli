@@ -36,7 +36,7 @@ var CmdClientCredential = &cobra.Command{
 // "-q assignment_id=..." / "-q assignment_type=...") override these
 // defaults independently.
 //
-//nolint:gocognit // existing complexity, also flagged by SonarQube (go:S3776); refactor separately
+//nolint:gocognit // existing complexity; refactor separately
 func listAPICall() func() api.Lister[model.ClientCredential] {
 	return func() api.Lister[model.ClientCredential] {
 		return adapter.NewListerAdapter(func(ctx context.Context, filter url.Values) (*api.Page[model.ClientCredential], error) {
@@ -69,7 +69,7 @@ type createInput struct {
 	ExpiresAt      time.Time `json:"expires_at" yaml:"expires_at"`
 }
 
-//nolint:gocognit // existing complexity, also flagged by SonarQube (go:S3776); refactor separately
+//nolint:gocognit // existing complexity; refactor separately
 func createAPICall() func() api.Creator[createInput, model.ClientCredential] {
 	return func() api.Creator[createInput, model.ClientCredential] {
 		return adapter.NewCreatorAdapter(func(ctx context.Context, in *createInput) (*model.ClientCredential, error) {
