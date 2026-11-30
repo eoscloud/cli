@@ -67,6 +67,19 @@ func buildObject[T any](
 	return po, nil
 }
 
+// unexpectedStatusView gives api.UnexpectedHttpStatusError (which has no json
+// tags, so would render as an empty table) a displayable shape.
+type unexpectedStatusView struct {
+	StatusCode int    `json:"status_code"`
+	Method     string `json:"method"`
+	URL        string `json:"url"`
+	Body       string `json:"body"`
+}
+
+// handleAPIError turns an API error into a readable error. The table renderer
+// sanitizes every server-controlled key and value itself; the rendered output
+// must not be sanitized again, as that would destroy the renderer's own ANSI
+// styling.
 func handleAPIError(resultErr error) error {
 	if resultErr != nil {
 		if apiError, ok := errors.AsType[*model.APIError](resultErr); ok {
@@ -74,14 +87,19 @@ func handleAPIError(resultErr error) error {
 			if displayErr := format.DisplayObject(buf, format.TABLE, "", apiError); displayErr != nil {
 				return displayErr
 			}
-			return errors.New(format.SanitizeTerminalLines(buf.String()))
+			return errors.New(buf.String())
 		}
 		if unexpectedStatusErr, ok := errors.AsType[*api.UnexpectedHttpStatusError](resultErr); ok {
 			buf := new(bytes.Buffer)
-			if displayErr := format.DisplayObject(buf, format.TABLE, "", unexpectedStatusErr); displayErr != nil {
+			if displayErr := format.DisplayObject(buf, format.TABLE, "", unexpectedStatusView{
+				StatusCode: unexpectedStatusErr.StatusCode,
+				Method:     string(unexpectedStatusErr.Method),
+				URL:        unexpectedStatusErr.URL,
+				Body:       unexpectedStatusErr.Body,
+			}); displayErr != nil {
 				return displayErr
 			}
-			return errors.New(format.SanitizeTerminalLines(buf.String()))
+			return errors.New(buf.String())
 		}
 
 		if msg := resultErr.Error(); format.SanitizeTerminalLines(msg) != msg {

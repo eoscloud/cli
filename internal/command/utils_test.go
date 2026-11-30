@@ -15,6 +15,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"go.eoscloud.io/cli/internal/flags"
+	cmodel "go.eoscloud.io/go-eoscloud/eoscloud/common/model"
 	"go.eoscloud.io/go-eoscloud/eoscloud/compute/model"
 	"go.eoscloud.io/go-eoscloud/pkg/api"
 )
@@ -266,5 +267,49 @@ func TestBuildObjectFileBackedField(t *testing.T) {
 		_, err := buildObject[model.VMRequest](cmd, fileFlags, objectFlags, "user_data")
 		require.Error(t, err)
 		assert.Contains(t, err.Error(), "user_data")
+	})
+}
+
+func TestHandleAPIErrorTable(t *testing.T) {
+	apiErr := &cmodel.APIError{
+		Type:       "validation_error",
+		RequestID:  "req-1",
+		StatusCode: 422,
+		Errors:     []cmodel.APIErrorMessage{{Path: "id", Kind: "invalid", Message: "invalid UUID length: 5"}},
+	}
+	unexpected := &api.UnexpectedHttpStatusError{StatusCode: 502, URL: "https://example.invalid", Body: "bad gateway"}
+
+	for name, in := range map[string]error{"APIError": apiErr, "UnexpectedHttpStatusError": unexpected} {
+		t.Run(name+" renders without mangled escapes", func(t *testing.T) {
+			err := handleAPIError(in)
+			require.Error(t, err)
+			assert.NotContains(t, err.Error(), "�")
+			assert.NotRegexp(t, `(^|[^\x1b])\[\d+(;\d+)*m`, err.Error())
+			assert.Contains(t, err.Error(), "\x1b[")
+		})
+	}
+
+	t.Run("UnexpectedHttpStatusError shows its details", func(t *testing.T) {
+		err := handleAPIError(unexpected)
+		require.Error(t, err)
+		assert.Contains(t, err.Error(), "bad gateway")
+		assert.Contains(t, err.Error(), "502")
+	})
+
+	t.Run("control characters in server fields are neutralized", func(t *testing.T) {
+		evil := &cmodel.APIError{
+			Type:      "x\x1b[31mred",
+			RequestID: "id\x07",
+			Errors:    []cmodel.APIErrorMessage{{Message: "m\x1b]0;title\x07", Context: map[string]string{"k\x1b": "v\x9b"}}},
+		}
+		err := handleAPIError(evil)
+		require.Error(t, err)
+		assert.NotContains(t, err.Error(), "\x1b[31m")
+		assert.NotContains(t, err.Error(), "\x07")
+		assert.NotContains(t, err.Error(), "\x9b")
+
+		err = handleAPIError(&api.UnexpectedHttpStatusError{StatusCode: 500, Body: "b\x1b[2Jody"})
+		require.Error(t, err)
+		assert.NotContains(t, err.Error(), "\x1b[2J")
 	})
 }
