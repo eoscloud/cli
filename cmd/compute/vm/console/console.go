@@ -179,9 +179,11 @@ var CmdVirtualMachineConsole = &cobra.Command{
 		handleResize(rwc)
 
 		select {
-		case <-readErrChan:
+		case err := <-readErrChan:
+			_ = err // the session has ended; the error is not reported
 			_ = rwc.Close()
-		case <-writeErrChan:
+		case err := <-writeErrChan:
+			_ = err // the session has ended; the error is not reported
 			_ = rwc.Close()
 		case <-consoleDisconnect:
 			_ = rwc.Close()

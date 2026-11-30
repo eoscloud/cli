@@ -154,8 +154,10 @@ Example: eos compute vm push <vm-id> ./config.yaml /etc/app/config.yaml`,
 			return err
 		}
 		select {
-		case <-readErrChan:
-		case <-writeErrChan:
+		case err := <-readErrChan:
+			_ = err // the session has ended; the error is not reported
+		case err := <-writeErrChan:
+			_ = err // the session has ended; the error is not reported
 		}
 		select {
 		case code := <-rwc.exitCode:
