@@ -1,3 +1,33 @@
+# [0.23.1](https://github.com/eoscloud/cli/compare/v0.23.0...v0.23.1) - 2026-11-30
+
+### 🐛 Bug Fixes
+
+- _(compute)_ discard the session errors of exec, console and push explicitly (#52) [_(b67792d9)_](https://github.com/eoscloud/cli/commit/b67792d9739054c2b0f9eb2e0c2c81c586214f5c)
+
+- Render API errors without mangling ANSI styling (#39) [_(de8325a0)_](https://github.com/eoscloud/cli/commit/de8325a0f6ba9d79fbedbb4f46f93f546d780410)
+
+### 🧹 Chore
+
+- _(deps)_ update dependency golangci/golangci-lint to v2.15.0 (#44) [_(91ef1e30)_](https://github.com/eoscloud/cli/commit/91ef1e306838d10864b54c4f7a2f8f6f68b8565a)
+
+- _(deps)_ update actions/setup-go action to v7.1.0 (#43) [_(99754efd)_](https://github.com/eoscloud/cli/commit/99754efddc8da470d9dafe4b975ca933701cba1d)
+
+- _(deps)_ update actions/create-github-app-token action to v3.4.0 (#41) [_(6257ce54)_](https://github.com/eoscloud/cli/commit/6257ce540470ae92e7daf91128cb40c4050550cc)
+
+- _(deps)_ update dependency goreleaser/goreleaser to v2.20.3 (#45) [_(d5c17fec)_](https://github.com/eoscloud/cli/commit/d5c17fec830861328970c7c9014a4931342cc099)
+
+- _(deps)_ update amannn/action-semantic-pull-request action to v6.1.4 (#40) [_(eafa096d)_](https://github.com/eoscloud/cli/commit/eafa096d8a4b87e3386499c8bb38a42abe28fe06)
+
+- _(deps)_ update docker/login-action action to v4.8.0 (#46) [_(ab1650a4)_](https://github.com/eoscloud/cli/commit/ab1650a44e2ad54ec028df88a4fe8a29a408ffe5)
+
+- _(deps)_ update rgonnella/releasaurus docker tag to v1.4.1 (#50) [_(66612bf2)_](https://github.com/eoscloud/cli/commit/66612bf26129db0d0e6e15aced6f1a3f2eff12f2)
+
+- _(deps)_ update module go.eoscloud.io/go-eoscloud to v0.8.1 (#49) [_(bb94cafc)_](https://github.com/eoscloud/cli/commit/bb94cafc7eac5d9be125f5455df8e35b537a3d99)
+
+### ⏩ CI/CD
+
+- drop the module token on GitHub and neutral mirror wording (#47) [_(7a0b114b)_](https://github.com/eoscloud/cli/commit/7a0b114b19b188bc0c18d989ab3c1f3626d9f428)
+
 # [0.23.0](https://github.com/eoscloud/cli/compare/v0.22.0...v0.23.0) - 2026-11-17
 
 ### 🚀 Features
