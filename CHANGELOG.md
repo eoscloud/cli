@@ -1,3 +1,23 @@
+# [0.23.2](https://github.com/eoscloud/cli/compare/v0.23.1...v0.23.2) - 2026-12-15
+
+### 🧹 Chore
+
+- _(deps)_ update module github.com/pterm/pterm to v0.12.85 (#61) [_(e0e8db32)_](https://github.com/eoscloud/cli/commit/e0e8db32aafd5676897c7154e3a06dd2087124b5)
+
+- _(deps)_ update dependency goreleaser/goreleaser to v2.20.6 (#53) [_(8aa72a37)_](https://github.com/eoscloud/cli/commit/8aa72a378cba44899baf97f218b00214760b0b25)
+
+- _(deps)_ update module github.com/mattn/go-runewidth to v0.0.33 (#56) [_(2c8c0ec5)_](https://github.com/eoscloud/cli/commit/2c8c0ec519cf397fcfdca5311d2f3e91f8476dac)
+
+- _(deps)_ update module golang.org/x/term to v0.49.0 (#59) [_(19dd6f95)_](https://github.com/eoscloud/cli/commit/19dd6f9553a85dc759824ca920e2061f9ec3bee1)
+
+- _(deps)_ update module github.com/getsentry/sentry-go to v0.50.1 (#60) [_(a8def8d7)_](https://github.com/eoscloud/cli/commit/a8def8d742cf7dfd6f3a92af962a48db6b74b083)
+
+- _(deps)_ update crazy-max/ghaction-import-gpg action to v7.1.0 (#54) [_(e815be4c)_](https://github.com/eoscloud/cli/commit/e815be4cd7708fef51b41761f3f697351deb0f7f)
+
+- _(deps)_ update rgonnella/releasaurus docker tag to v1.4.2 (#63) [_(957b352d)_](https://github.com/eoscloud/cli/commit/957b352d4ab3eb75b790ecc085b80cdaf640fcf7)
+
+- _(deps)_ update go toolchain directive to v1.27.5 (#55) [_(a5987c0f)_](https://github.com/eoscloud/cli/commit/a5987c0f10dab900083b94f7a6bb81d2dc4831c0)
+
 # [0.23.1](https://github.com/eoscloud/cli/compare/v0.23.0...v0.23.1) - 2026-11-30
 
 ### 🐛 Bug Fixes
