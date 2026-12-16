@@ -10,7 +10,7 @@ import (
 	"github.com/mattn/go-runewidth"
 	"github.com/pterm/pterm"
 	orderedmap "github.com/wk8/go-ordered-map/v2"
-	"go.yaml.in/yaml/v3"
+	"go.yaml.in/yaml/v4"
 )
 
 func toMap(data interface{}) (map[string]any, error) {
@@ -99,18 +99,12 @@ func plainIntegers(v any) any {
 }
 
 func getValueString(v any) string {
-	buf := new(bytes.Buffer)
-
-	enc := yaml.NewEncoder(buf)
-	defer func() {
-		_ = enc.Close()
-	}()
-
-	if err := enc.Encode(plainIntegers(v)); err != nil {
+	out, err := yaml.Marshal(plainIntegers(v))
+	if err != nil {
 		// should never happen
 		panic(err)
 	}
-	return strings.ReplaceAll(strings.TrimSuffix(buf.String(), "\n"), "\"", "")
+	return strings.ReplaceAll(strings.TrimSuffix(string(out), "\n"), "\"", "")
 }
 
 // Box borders and padding (1+1+1+1) plus the " | " column separator that
