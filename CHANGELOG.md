@@ -1,3 +1,15 @@
+# [0.23.3](https://github.com/eoscloud/cli/compare/v0.23.2...v0.23.3) - 2026-12-16
+
+### 🧹 Chore
+
+- _(deps)_ update module go.eoscloud.io/go-eoscloud to v0.8.3 (#69) [_(42ce1889)_](https://github.com/eoscloud/cli/commit/42ce1889b17f6363f1b556783e52c8d4500dde61)
+
+- _(deps)_ update module go.yaml.in/yaml/v3 to v4 (#67) [_(ff64af22)_](https://github.com/eoscloud/cli/commit/ff64af22076d672e58346bdc0e6e2a6cfca7a8b2)
+
+- _(deps)_ update dependency golangci/golangci-lint to v2.16.0 (#66) [_(f142c2b3)_](https://github.com/eoscloud/cli/commit/f142c2b38a669f032d4afa8d9b859fa4873af4c4)
+
+- _(deps)_ update module go.eoscloud.io/go-eoscloud to v0.8.2 (#64) [_(e6412c0a)_](https://github.com/eoscloud/cli/commit/e6412c0aa1022cfd9d803c7fc998e227a7bf7021)
+
 # [0.23.2](https://github.com/eoscloud/cli/compare/v0.23.1...v0.23.2) - 2026-12-15
 
 ### 🧹 Chore
