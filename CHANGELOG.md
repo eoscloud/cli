@@ -1,3 +1,17 @@
+# [0.23.4](https://github.com/eoscloud/cli/compare/v0.23.3...v0.23.4) - 2026-12-23
+
+### 🧹 Chore
+
+- _(deps)_ update dependency goreleaser/goreleaser to v2.20.7 (#74) [_(43daf887)_](https://github.com/eoscloud/cli/commit/43daf8870f22d7793af9a27c82bb745477d60be6)
+
+- _(deps)_ update module go.eoscloud.io/go-eoscloud to v0.8.4 (#75) [_(a98015f7)_](https://github.com/eoscloud/cli/commit/a98015f750ec94d5801a35cbb66e5543e849493c)
+
+- _(deps)_ update module github.com/mattn/go-runewidth to v0.0.34 (#73) [_(f68bf740)_](https://github.com/eoscloud/cli/commit/f68bf740ddb6be70faeaf5b66dd70a6f14bc091a)
+
+- _(deps)_ update actions/create-github-app-token action to v3.5.0 (#70) [_(2662ced7)_](https://github.com/eoscloud/cli/commit/2662ced7aea2dd3ff1af7fc2678d1128551996da)
+
+- _(deps)_ update golangci/golangci-lint-action action to v10 (#71) [_(4558f88f)_](https://github.com/eoscloud/cli/commit/4558f88ff8c300f62052ca53605509dc56e76579)
+
 # [0.23.3](https://github.com/eoscloud/cli/compare/v0.23.2...v0.23.3) - 2026-12-16
 
 ### 🧹 Chore
